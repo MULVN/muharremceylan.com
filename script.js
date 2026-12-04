@@ -693,17 +693,20 @@ const formFeedback = document.getElementById('form-feedback');
 if (contactForm) {
   contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    // Form içeriği WhatsApp mesajına çevrilip sohbet penceresi açılır.
-    const WHATSAPP_NUMBER = "905455007587";
+    // Form içeriği hazır bir e-postaya çevrilir ve ziyaretçinin e-posta uygulaması açılır.
+    const TO_EMAIL = "muharremaliceylan@gmail.com";
     const name = contactForm.querySelector('input[type="text"]').value.trim();
     const email = contactForm.querySelector('input[type="email"]').value.trim();
     const topic = document.getElementById('contact-topic').value.trim();
-    const message =
-      "Merhaba Muharrem, sitenizden proje talebi gönderiyorum.\n\n" +
+    const body =
+      "Merhaba Muharrem,\n\n" +
+      "Sitenizden proje talebi gönderiyorum.\n\n" +
       "Ad Soyad: " + name + "\n" +
       "E-Posta: " + email + "\n" +
       "Konu: " + topic;
-    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener");
+    window.location.href = "mailto:" + TO_EMAIL +
+      "?subject=" + encodeURIComponent("Site üzerinden mesaj — " + name) +
+      "&body=" + encodeURIComponent(body);
     formFeedback.classList.remove('hidden');
     contactForm.reset();
     setTimeout(() => formFeedback.classList.add('hidden'), 6000);
